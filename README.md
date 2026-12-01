@@ -9,6 +9,8 @@ Está diseñado como un archivo: cada trabajo del semestre es un *expediente*
 con su ficha breve y su documento en PDF. No tiene dependencias ni necesita
 instalarse: se abre con doble clic en `index.html`.
 
+**Sitio publicado:** <https://boladenieevee.github.io/portafolio/>
+
 ---
 
 ## 1. Estado actual
