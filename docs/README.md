@@ -7,7 +7,7 @@ Esta carpeta guarda los PDF de los trabajos.
 | Archivo | Trabajo |
 |---|---|
 | `taller-01-archivos.pdf` | Taller 1 · Los archivos para… |
-| — | Taller 2 · Bitácora integradora (**pendiente**) |
+| — | Taller 2 · Bitácora integradora (trabajo en grupo, no disponible) |
 | `taller-03-archivo-personal.pdf` | Taller 3 · Archivo personal |
 | `taller-04-dossier-digital.pdf` | Taller 4 · Dossier digital de actividades |
 | `taller-05-juegos-digitales.pdf` | Taller 5 · Juegos digitales sobre gestión documental |
@@ -20,26 +20,22 @@ Esta carpeta guarda los PDF de los trabajos.
 En el sitio, cada PDF se abre en una pestaña nueva y también se puede
 descargar. No hay visor incrustado.
 
-## Añadir el Taller 2
+## Añadir el PDF del Taller 2
+
+El Taller 2 ya tiene su ficha en `../js/data.js`, pero sin PDF: fue un trabajo
+en grupo elaborado y entregado por un compañero, así que el documento no está
+en el archivo personal. Si algún día consigues una copia:
 
 1. Copia el PDF en esta carpeta con un nombre sin espacios ni acentos, por
    ejemplo `taller-02-bitacora.pdf`.
-2. Abre `../js/data.js` y añade un objeto nuevo dentro de `window.TRABAJOS`, en
-   la posición que le corresponda:
+2. Abre `../js/data.js`, busca el objeto del Taller 2 y añade la línea:
 
 ```js
-{
-  id: 'taller-2',
-  code: 'T-02',
-  order: 2,
-  type: 'Taller 2 · Bitácora',
-  title: 'Bitácora integradora: historia y estudio teórico de la archivística',
-  summary: 'Resumen breve del trabajo.',
-  pdf: 'docs/taller-02-bitacora.pdf'
-},
+pdf: 'docs/taller-02-bitacora.pdf',
 ```
 
-3. Recarga el portafolio: la lista y los contadores se actualizan solos.
+3. Borra la línea `note: 'No disponible · trabajo en grupo'`.
+4. Recarga el portafolio: la fila y los contadores se actualizan solos.
 
 ## Reglas prácticas
 

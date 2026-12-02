@@ -44,7 +44,9 @@
       ? '<a class="btn btn--small btn--primary" href="' +
         esc(project.pdf) +
         '" target="_blank" rel="noopener">Ver PDF <span aria-hidden="true">↗</span></a>'
-      : '<span class="work__pending">PDF pendiente</span>';
+      : '<span class="work__pending">' +
+        esc(project.note || "PDF pendiente") +
+        "</span>";
     var download = hasPdf
       ? '<a class="work__download" href="' +
         esc(project.pdf) +

@@ -971,9 +971,43 @@ h3 {
   padding-top: 4px;
 }
 
+.about__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  max-width: 1080px;
+  margin-top: 44px;
+}
+
+.about__photo {
+  position: sticky;
+  top: calc(var(--header-h) + 28px);
+  margin: 0;
+}
+
+.about__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 1px solid var(--line-strong);
+  filter: grayscale(1) contrast(1.04);
+}
+
+.about__photo figcaption {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
 .about__body--wide {
   max-width: 76ch;
-  margin-top: 44px;
 }
 
 .about__lead {
@@ -1152,6 +1186,7 @@ h3 {
 .work__pending {
   font-family: var(--mono);
   font-size: 8.5px;
+  line-height: 1.7;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   text-align: right;
@@ -2061,6 +2096,16 @@ h3 {
     max-width: 520px;
   }
 
+  .about__layout {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .about__photo {
+    position: static;
+    max-width: 300px;
+  }
+
   .work {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -2164,6 +2209,10 @@ h3 {
 
   .ficha__row {
     grid-template-columns: 78px 1fr;
+  }
+
+  .about__photo {
+    max-width: 240px;
   }
 
   .about__facts {

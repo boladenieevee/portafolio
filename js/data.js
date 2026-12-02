@@ -12,6 +12,7 @@
    - title     → título del trabajo
    - summary   → resumen corto (2 o 3 líneas)
    - pdf       → ruta al PDF dentro de docs/
+   - note      → nota visible cuando no hay PDF (opcional)
    - resource  → enlace externo opcional (Drive, Genially, YouTube…)
    ============================================================ */
 
@@ -27,9 +28,19 @@ window.TRABAJOS = [
     pdf: 'docs/taller-01-archivos.pdf'
   },
   {
+    id: 'taller-2',
+    code: 'T-02',
+    order: 2,
+    type: 'Taller 2 · Bitácora en grupo',
+    title: 'Bitácora integradora: historia y estudio teórico de la archivística',
+    summary:
+      'Trabajo en grupo sobre la historia y los fundamentos teóricos de la archivística. El documento no se incluye porque fue elaborado y entregado por un compañero del equipo; no quedó en mi archivo personal.',
+    note: 'No disponible · trabajo en grupo'
+  },
+  {
     id: 'taller-3',
     code: 'T-03',
-    order: 2,
+    order: 3,
     type: 'Taller 3 · Archivo personal',
     title: 'Archivo personal',
     summary:
@@ -40,7 +51,7 @@ window.TRABAJOS = [
   {
     id: 'taller-4',
     code: 'T-04',
-    order: 3,
+    order: 4,
     type: 'Taller 4 · Dossier',
     title: 'Dossier digital de actividades',
     summary:
@@ -50,7 +61,7 @@ window.TRABAJOS = [
   {
     id: 'taller-5',
     code: 'T-05',
-    order: 4,
+    order: 5,
     type: 'Taller 5 · Recurso interactivo',
     title: 'Juegos digitales sobre modelos de gestión documental',
     summary:
@@ -61,7 +72,7 @@ window.TRABAJOS = [
   {
     id: 'taller-6',
     code: 'T-06',
-    order: 5,
+    order: 6,
     type: 'Taller 6 · Podcast',
     title: 'Historia de la archivística en Colombia',
     summary:
