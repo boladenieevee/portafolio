@@ -5,8 +5,8 @@ Portafolio digital de **Juan Esteban Ruiz González**, estudiante de
 Distrital Francisco José de Caldas**, para la asignatura **Introducción a la
 Archivística**.
 
-Está diseñado como un archivo: cada trabajo del semestre es un *expediente*
-con su ficha breve y su documento en PDF. No tiene dependencias ni necesita
+Es un sitio estático y minimalista: una lista editorial con los cinco trabajos
+del semestre y su documento en PDF. No tiene dependencias ni necesita
 instalarse: se abre con doble clic en `index.html`.
 
 **Sitio publicado:** <https://boladenieevee.github.io/portafolio/>
@@ -15,21 +15,22 @@ instalarse: se abre con doble clic en `index.html`.
 
 ## 1. Estado actual
 
-- **Inicio** y **Sobre mí**: con el nombre, la universidad, la asignatura y el
-  correo ya configurados.
-- **Trabajos**: seis tarjetas. **Cinco tienen PDF**; el Taller 2 aparece como
-  «PDF pendiente». Los talleres 3, 5 y 6 incluyen además un botón
-  **«Abrir recurso»** que lleva al Drive, Genially y YouTube correspondientes.
+- **Inicio** y **Sobre mí**: nombre, universidad, asignatura y perfil.
+- **Trabajos**: cinco trabajos en una lista, cada uno con su **Ver PDF** y su
+  **Descargar**. Los PDF se abren en una pestaña nueva (sin visor incrustado,
+  para que se puedan leer todas las páginas).
+- Los talleres 3, 5 y 6 incluyen además **«Abrir recurso»**, que lleva al Drive,
+  Genially y YouTube correspondientes.
 - **Conclusión**: cierre del recorrido y correo de contacto.
-- Diseño adaptable a móvil, navegación por teclado, visor de PDF integrado y
-  estilos de impresión (`Ctrl + P`).
+- Diseño adaptable a móvil, navegación por teclado y estilos de impresión
+  (`Ctrl + P`).
 
 ```
 portafolio/
 ├── index.html          Página principal
 ├── css/styles.css      Diseño completo
-├── js/data.js          Los seis trabajos (único archivo para cambiarlos)
-├── js/main.js          Tarjetas, visor de PDF, menú y animaciones
+├── js/data.js          Los cinco trabajos (único archivo para cambiarlos)
+├── js/main.js          Lista de trabajos, contadores, menú y animaciones
 ├── docs/               Los PDF de los trabajos
 │   └── README.md       Instrucciones de la carpeta
 └── README.md           Esta guía
@@ -39,27 +40,38 @@ portafolio/
 
 ## 2. Los trabajos
 
-| # | Trabajo | PDF |
-|---|---|---|
-| 1 | Los archivos para… | `docs/taller-01-archivos.pdf` |
-| 2 | Bitácora integradora: historia y estudio teórico de la archivística | Pendiente |
-| 3 | Archivo personal | `docs/taller-03-archivo-personal.pdf` |
-| 4 | Dossier digital de actividades | `docs/taller-04-dossier-digital.pdf` |
-| 5 | Juegos digitales sobre modelos de gestión documental | `docs/taller-05-juegos-digitales.pdf` |
-| 6 | Historia de la archivística en Colombia | `docs/taller-06-podcast-archivistica-colombia.pdf` |
+| # | Trabajo | PDF | Recurso externo |
+|---|---|---|---|
+| 1 | Los archivos para… | `docs/taller-01-archivos.pdf` | — |
+| 2 | Archivo personal | `docs/taller-03-archivo-personal.pdf` | Drive |
+| 3 | Dossier digital de actividades | `docs/taller-04-dossier-digital.pdf` | — |
+| 4 | Juegos digitales sobre modelos de gestión documental | `docs/taller-05-juegos-digitales.pdf` | Genially |
+| 5 | Historia de la archivística en Colombia | `docs/taller-06-podcast-archivistica-colombia.pdf` | YouTube |
+
+El **Taller 2** (bitácora integradora) todavía no está en el portafolio porque
+no se cuenta con su PDF. Cuando esté disponible se puede añadir en minutos.
 
 ### Añadir el Taller 2 cuando lo tengas
 
 1. Copia el PDF en `docs/` con un nombre sin espacios ni acentos, por ejemplo
    `taller-02-bitacora.pdf`.
-2. Abre `js/data.js` y añade la línea del PDF al objeto del Taller 2:
+2. Abre `js/data.js` y añade un objeto nuevo dentro de `window.TRABAJOS`, en la
+   posición que le corresponda:
 
 ```js
-pdf: 'docs/taller-02-bitacora.pdf',
+{
+  id: 'taller-2',
+  code: 'T-02',
+  order: 2,
+  type: 'Taller 2 · Bitácora',
+  title: 'Bitácora integradora: historia y estudio teórico de la archivística',
+  summary: 'Resumen breve del trabajo.',
+  pdf: 'docs/taller-02-bitacora.pdf'
+},
 ```
 
-3. Recarga la página. La tarjeta cambiará sola de «PDF pendiente» a «Ver PDF»
-   y el contador de documentos pasará de 05 a 06.
+3. Recarga la página. La lista y los contadores se actualizan solos (pasarán a
+   **06 trabajos · 06 documentos PDF**).
 
 ---
 
@@ -72,18 +84,21 @@ pdf: 'docs/taller-02-bitacora.pdf',
 Los nombres deben ir **sin espacios ni acentos**. La ruta del campo `pdf` es
 relativa a `index.html`, por eso empieza por `docs/`.
 
-> Los PDF del Taller 3, 5 y 6 contienen enlaces externos (Drive, Genially y
-> YouTube). Además del visor, esas tarjetas tienen un botón **«Abrir recurso»**
-> que abre el enlace directamente en una pestaña nueva.
+> Los PDF del Taller 3, 5 y 6 son fichas de una página con el enlace al recurso
+> correspondiente (Drive, Genially y YouTube). En el portafolio, esas filas
+> tienen un botón **«Abrir recurso»** con el enlace directo.
 
 ---
 
-## 4. Cambiar textos o la foto
+## 4. Cambiar textos o añadir una foto
 
-En `index.html` están los comentarios `✏️ EDITA`. Ya están puestos el nombre,
-las iniciales `JE` y el correo `jeruizg@udistrital.edu.co`.
+Los textos están directamente en `index.html`. El nombre, el correo
+(`jeruizg@udistrital.edu.co`), la universidad y la asignatura ya están
+configurados.
 
-Cuando tengas la foto, sustituye el bloque `<div class="id-card">` por:
+La sección **Sobre mí** es solo texto. Si más adelante quieres añadir una foto,
+colócala en `assets/retrato.jpg` e inserta este bloque dentro de la sección
+`#sobre-mi`:
 
 ```html
 <figure class="about__photo">
@@ -91,65 +106,33 @@ Cuando tengas la foto, sustituye el bloque `<div class="id-card">` por:
 </figure>
 ```
 
-y añade al final de `css/styles.css`:
-
-```css
-.about__photo {
-  margin: 0;
-  border: 1px solid var(--line-strong);
-  box-shadow: 10px 10px 0 var(--paper-deep);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-}
-.about__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(0.85) contrast(1.02);
-}
-```
-
 ---
 
 ## 5. Publicar el sitio
 
-El portafolio es un sitio estático: no necesita servidor. Se puede publicar
-gratis de dos formas.
+El portafolio ya está publicado en **GitHub Pages**:
 
-### Opción A · Netlify Drop (la más rápida)
+<https://boladenieevee.github.io/portafolio/>
 
-1. Entra en <https://app.netlify.com/drop>.
-2. Arrastra la carpeta `portafolio` completa.
-3. Netlify te da un enlace público al instante.
+Para actualizarlo, sube los cambios al repositorio
+`https://github.com/boladenieevee/portafolio` (rama `main`). GitHub Pages
+reconstruye el sitio automáticamente en uno o dos minutos.
 
-### Opción B · GitHub Pages
-
-1. Crea un repositorio **nuevo** para el portafolio. No uses el repositorio
-   `boladenive`, que corresponde a otra aplicación.
-2. Sube **el contenido** de `portafolio` a la raíz del repositorio: en el nivel
-   superior deben quedar `index.html`, `css/`, `js/` y `docs/`.
-3. Ve a **Settings → Pages**.
-4. En *Source*, elige la rama `main` y la carpeta `/root`.
-5. GitHub te dará un enlace tipo
-   `https://tu-usuario.github.io/nombre-del-repositorio/`.
-
-### Opción C · Entrega local
-
-Comprime la carpeta en `.zip` y entrégala. Funciona sin internet; solo cambian
-las tipografías si no hay conexión.
+También funciona como entrega local: comprime la carpeta en `.zip` y entrégala;
+solo cambian las tipografías si no hay conexión.
 
 ---
 
 ## 6. Antes de entregar
 
-- [x] Nombre, iniciales y correo actualizados.
-- [x] Universidad y asignatura añadidas.
+- [x] Nombre, correo, universidad y asignatura actualizados.
 - [x] Cinco PDF copiados y probados.
+- [x] Botones de recurso para los talleres 3, 5 y 6.
+- [x] Publicado en GitHub Pages.
 - [ ] Añadir el PDF del Taller 2 cuando esté disponible.
 - [ ] Añadir la foto (opcional).
 - [ ] Revisar que cada PDF abre y se descarga.
 - [ ] Probar la página en el móvil.
-- [ ] Publicar y guardar el enlace.
 
 ---
 
@@ -159,8 +142,7 @@ las tipografías si no hay conexión.
 - Tipografías de Google Fonts (Fraunces, Inter e IBM Plex Mono). Sin internet
   se usan fuentes del sistema y el sitio sigue funcionando.
 - Sin cookies, analítica ni base de datos.
-- Enlaces profundos: `index.html#t-04` abre directamente ese documento.
-- El visor usa el lector nativo del navegador. Si un navegador bloquea la vista
-  previa, «Abrir en pestaña» y «Descargar» siguen funcionando.
+- Los PDF se abren en una pestaña nueva con el lector nativo del navegador; la
+  descarga usa el atributo `download`.
 - Paleta editable en las variables del inicio de `css/styles.css`
   (`--paper`, `--ink`, `--green`, `--red`, `--gold`).

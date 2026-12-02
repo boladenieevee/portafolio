@@ -15,27 +15,39 @@ Esta carpeta guarda los PDF de los trabajos.
 
 > Los PDF del Taller 3, 5 y 6 son fichas de una página con el enlace al
 > recurso correspondiente (Drive, Genially y YouTube). En el portafolio, esas
-> tarjetas tienen un botón «Abrir recurso» con el enlace directo.
+> filas de la lista tienen un botón «Abrir recurso» con el enlace directo.
+
+En el sitio, cada PDF se abre en una pestaña nueva y también se puede
+descargar. No hay visor incrustado.
 
 ## Añadir el Taller 2
 
 1. Copia el PDF en esta carpeta con un nombre sin espacios ni acentos, por
    ejemplo `taller-02-bitacora.pdf`.
-2. Abre `../js/data.js` y añade al objeto del Taller 2:
+2. Abre `../js/data.js` y añade un objeto nuevo dentro de `window.TRABAJOS`, en
+   la posición que le corresponda:
 
 ```js
-pdf: 'docs/taller-02-bitacora.pdf',
+{
+  id: 'taller-2',
+  code: 'T-02',
+  order: 2,
+  type: 'Taller 2 · Bitácora',
+  title: 'Bitácora integradora: historia y estudio teórico de la archivística',
+  summary: 'Resumen breve del trabajo.',
+  pdf: 'docs/taller-02-bitacora.pdf'
+},
 ```
 
-3. Recarga el portafolio: la tarjeta y el contador se actualizan solos.
+3. Recarga el portafolio: la lista y los contadores se actualizan solos.
 
 ## Reglas prácticas
 
 | Regla | Motivo |
 |---|---|
 | Sin espacios ni acentos en el nombre | Evita errores al publicar en un servidor. |
-| Un PDF por trabajo | Cada tarjeta muestra un documento. |
-| Menos de ~10 MB por archivo | La vista previa y la descarga cargan más rápido. |
+| Un PDF por trabajo | Cada fila de la lista muestra un documento. |
+| Menos de ~10 MB por archivo | La apertura y la descarga cargan más rápido. |
 | Revisa datos personales | No publiques firmas, cédulas ni información de terceros. |
 
 ## Usar una URL en lugar de un archivo local
@@ -63,7 +75,7 @@ incluso sin conexión.
 
 - En **GitHub Pages** o **Netlify**, la carpeta `docs/` se publica junto con el
   resto del sitio.
-- Si renombras un PDF, actualiza la ruta en `../js/data.js`; si no, el visor
+- Si renombras un PDF, actualiza la ruta en `../js/data.js`; si no, el enlace
   mostrará un error 404.
 - Prueba siempre el sitio publicado, no solo el archivo local: los nombres con
   mayúsculas pueden comportarse distinto en un servidor Linux.

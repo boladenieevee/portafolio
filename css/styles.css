@@ -549,6 +549,12 @@ h3 {
   align-items: center;
 }
 
+.hero--simple .hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+}
+
 .hero__vertical {
   position: absolute;
   top: 22%;
@@ -593,7 +599,7 @@ h3 {
 }
 
 .hero__school {
-  max-width: 52ch;
+  max-width: 68ch;
   margin-top: 10px;
   font-family: var(--mono);
   font-size: 9.5px;
@@ -965,6 +971,11 @@ h3 {
   padding-top: 4px;
 }
 
+.about__body--wide {
+  max-width: 76ch;
+  margin-top: 44px;
+}
+
 .about__lead {
   font-family: var(--serif);
   font-size: clamp(1.2rem, 1.9vw, 1.45rem);
@@ -1031,7 +1042,123 @@ h3 {
   color: var(--ink-soft);
 }
 
-/* ---------- 9. Expedientes ---------- */
+/* ---------- 9. Trabajos ---------- */
+.section--trabajos {
+  background: var(--paper-deep);
+  border-block: 1px solid var(--line);
+}
+
+.works {
+  border-top: 1px solid var(--line-strong);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 220px;
+  gap: 20px 40px;
+  align-items: start;
+  padding: 28px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+.work__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+}
+
+.work__code {
+  color: var(--red);
+  font-weight: 500;
+}
+
+.work__type {
+  color: var(--ink-soft);
+}
+
+.work__status {
+  margin-top: 8px;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+
+.work__status.is-pending {
+  color: var(--muted);
+}
+
+.work__title {
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.work__summary {
+  max-width: 62ch;
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.work__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.work__actions .btn {
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 12px;
+  font-size: 8.5px;
+  letter-spacing: 0.09em;
+}
+
+.work__resource,
+.work__download {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-align: right;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.work__resource {
+  color: var(--green);
+  border-bottom-color: rgba(30, 74, 65, 0.35);
+}
+
+.work__download {
+  color: var(--ink-soft);
+  border-bottom-color: var(--line-strong);
+}
+
+.work__resource:hover,
+.work__download:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.work__pending {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ---------- 9b. Expedientes (estilos antiguos) ---------- */
 .section--expedientes {
   background: var(--paper-deep);
   border-block: 1px solid var(--line);
@@ -1376,6 +1503,10 @@ h3 {
   overflow: hidden;
 }
 
+.contact--simple {
+  grid-template-columns: 1fr;
+}
+
 .contact::before {
   content: "";
   position: absolute;
@@ -1579,7 +1710,7 @@ h3 {
 
 .footer__grid {
   display: grid;
-  grid-template-columns: 1.6fr 0.8fr 1.1fr;
+  grid-template-columns: 1.6fr 0.8fr;
   gap: 40px 56px;
   padding-bottom: 48px;
 }
@@ -1930,6 +2061,38 @@ h3 {
     max-width: 520px;
   }
 
+  .work {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 26px 0;
+  }
+
+  .work__meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  .work__status {
+    margin-top: 0;
+  }
+
+  .work__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .work__actions .btn {
+    width: auto;
+  }
+
+  .work__resource,
+  .work__download {
+    text-align: left;
+  }
+
   .exp-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2151,7 +2314,8 @@ h3 {
     border: 1px solid #999;
   }
 
-  .exp__actions {
+  .exp__actions,
+  .work__actions {
     display: none !important;
   }
 
