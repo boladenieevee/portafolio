@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVO PERSONAL — Hoja de estilos
+   PORTAFOLIO DIGITAL INTEGRADOR — Hoja de estilos
    Paleta: papel, tinta, verde archivo, rojo sello y oro.
    ============================================================ */
 
@@ -538,6 +538,16 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 50%;
   pointer-events: none;
+  animation: hero-float 18s ease-in-out infinite alternate;
+}
+
+@keyframes hero-float {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-18px, 20px, 0) scale(1.05);
+  }
 }
 
 .hero__grid {
@@ -587,6 +597,11 @@ h3 {
   content: ".";
   font-style: normal;
   color: var(--red);
+}
+
+.hero__title--long {
+  font-size: clamp(2.7rem, 6.6vw, 5.4rem);
+  line-height: 0.98;
 }
 
 .hero__field {
@@ -986,14 +1001,26 @@ h3 {
   margin: 0;
 }
 
+.about__photo-frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-deeper);
+  border: 1px solid var(--line-strong);
+}
+
 .about__photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 20%;
-  border: 1px solid var(--line-strong);
   filter: grayscale(1) contrast(1.04);
+  transition: transform 0.8s var(--ease), filter 0.5s ease;
+}
+
+.about__photo:hover img {
+  transform: scale(1.04);
+  filter: grayscale(1) contrast(1.08);
 }
 
 .about__photo figcaption {
@@ -1083,24 +1110,64 @@ h3 {
 }
 
 .works {
-  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 42px;
 }
 
 .work {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr) 220px;
-  gap: 20px 40px;
-  align-items: start;
-  padding: 28px 0 30px;
-  border-bottom: 1px solid var(--line);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  padding: 24px 24px 22px;
+  background: var(--paper-light);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s var(--ease), transform 0.4s var(--ease),
+    border-color 0.3s ease, box-shadow 0.4s var(--ease);
+}
+
+.work::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.45s var(--ease);
+}
+
+.work.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.work.is-visible:hover {
+  transform: translateY(-6px);
+  border-color: rgba(30, 74, 65, 0.45);
+  box-shadow: 0 22px 44px -28px rgba(24, 33, 30, 0.55);
+}
+
+.work.is-visible:hover::before {
+  width: calc(100% + 2px);
 }
 
 .work__meta {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.11em;
   color: var(--muted);
@@ -1112,47 +1179,54 @@ h3 {
 }
 
 .work__type {
-  color: var(--ink-soft);
-}
-
-.work__status {
-  margin-top: 8px;
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  color: var(--green);
-}
-
-.work__status.is-pending {
   color: var(--muted);
+  text-align: right;
 }
 
 .work__title {
-  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  margin-top: 20px;
+  font-size: clamp(1.35rem, 1.9vw, 1.6rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  transition: color 0.3s ease;
+}
+
+.work.is-visible:hover .work__title {
+  color: var(--green);
+}
+
+.work.is-visible:hover .work__actions .btn span {
+  transform: translateX(4px);
 }
 
 .work__summary {
-  max-width: 62ch;
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.7;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.68;
   color: var(--ink-soft);
 }
 
 .work__actions {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
 }
 
 .work__actions .btn {
-  justify-content: center;
-  min-height: 38px;
-  padding: 9px 12px;
+  min-height: 42px;
+  padding: 10px 14px;
   font-size: 8.5px;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
+}
+
+.work__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
 }
 
 .work__resource,
@@ -1163,7 +1237,6 @@ h3 {
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  text-align: right;
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -1189,7 +1262,6 @@ h3 {
   line-height: 1.7;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  text-align: right;
   color: var(--muted);
 }
 
@@ -2106,36 +2178,12 @@ h3 {
     max-width: 300px;
   }
 
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .work {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 26px 0;
-  }
-
-  .work__meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-  }
-
-  .work__status {
-    margin-top: 0;
-  }
-
-  .work__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .work__actions .btn {
-    width: auto;
-  }
-
-  .work__resource,
-  .work__download {
-    text-align: left;
+    min-height: 320px;
   }
 
   .exp-grid {
@@ -2212,7 +2260,15 @@ h3 {
   }
 
   .about__photo {
-    max-width: 240px;
+    max-width: 300px;
+  }
+
+  .works {
+    grid-template-columns: 1fr;
+  }
+
+  .work {
+    min-height: 0;
   }
 
   .about__facts {
@@ -2406,5 +2462,37 @@ h3 {
   a {
     color: #000;
     text-decoration: none;
+  }
+
+  .work {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- 12. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero::after {
+    animation: none;
+  }
+
+  .fade-up {
+    opacity: 1;
+    animation: none;
+  }
+
+  .reveal,
+  .work {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about__photo img {
+    transition: none;
   }
 }

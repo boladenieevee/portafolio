@@ -15,7 +15,7 @@ Esta carpeta guarda los PDF de los trabajos.
 
 > Los PDF del Taller 3, 5 y 6 son fichas de una página con el enlace al
 > recurso correspondiente (Drive, Genially y YouTube). En el portafolio, esas
-> filas de la lista tienen un botón «Abrir recurso» con el enlace directo.
+> tarjetas tienen un botón «Abrir recurso» con el enlace directo.
 
 En el sitio, cada PDF se abre en una pestaña nueva y también se puede
 descargar. No hay visor incrustado.
@@ -35,14 +35,14 @@ pdf: 'docs/taller-02-bitacora.pdf',
 ```
 
 3. Borra la línea `note: 'No disponible · trabajo en grupo'`.
-4. Recarga el portafolio: la fila y los contadores se actualizan solos.
+4. Recarga el portafolio: la tarjeta y los contadores se actualizan solos.
 
 ## Reglas prácticas
 
 | Regla | Motivo |
 |---|---|
 | Sin espacios ni acentos en el nombre | Evita errores al publicar en un servidor. |
-| Un PDF por trabajo | Cada fila de la lista muestra un documento. |
+| Un PDF por trabajo | Cada tarjeta muestra un documento. |
 | Menos de ~10 MB por archivo | La apertura y la descarga cargan más rápido. |
 | Revisa datos personales | No publiques firmas, cédulas ni información de terceros. |
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVO PERSONAL — Comportamiento
+   PORTAFOLIO DIGITAL INTEGRADOR — Comportamiento
    Sin dependencias. Funciona abierto con doble clic (file://).
    ============================================================ */
 
@@ -8,6 +8,10 @@
 
   var data = Array.isArray(window.TRABAJOS) ? window.TRABAJOS : [];
   if (!data.length) return;
+
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var $ = function (sel, ctx) {
     return (ctx || document).querySelector(sel);
@@ -54,6 +58,7 @@
         esc(fileName(project.pdf)) +
         '">Descargar</a>'
       : "";
+    var links = [resource, download].filter(Boolean).join("");
 
     return [
       '<article class="work" data-id="' + esc(project.id) + '">',
@@ -65,7 +70,9 @@
       '    <h3 class="work__title">' + esc(project.title) + "</h3>",
       '    <p class="work__summary">' + esc(project.summary) + "</p>",
       "  </div>",
-      '  <div class="work__actions">' + pdfAction + resource + download + "</div>",
+      '  <div class="work__actions">' + pdfAction +
+        (links ? '<div class="work__links">' + links + "</div>" : "") +
+        "</div>",
       "</article>"
     ].join("");
   }
@@ -94,24 +101,58 @@
   setStat("section-trabajos", pad2(data.length));
   setStat("section-documentos", pad2(pdfCount));
 
+  /* Números que cuentan desde cero */
+  if (!reduceMotion) {
+    $$("[data-stat]").forEach(function (node) {
+      var raw = node.textContent.trim();
+      if (!/^\d+$/.test(raw)) return;
+      var target = parseInt(raw, 10);
+      if (!target) return;
+      var started = null;
+
+      function tick(timestamp) {
+        if (started === null) started = timestamp;
+        var progress = Math.min((timestamp - started) / 900, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        node.textContent = pad2(Math.round(target * eased));
+        if (progress < 1) window.requestAnimationFrame(tick);
+      }
+
+      window.requestAnimationFrame(tick);
+    });
+  }
+
   /* ---------- 3. Revelado suave ---------- */
+  var works = $$(".work");
+
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+          var element = entry.target;
+
+          if (element.classList.contains("work") && !reduceMotion) {
+            var index = works.indexOf(element);
+            element.style.transitionDelay = (index % 3) * 70 + "ms";
+            element.addEventListener("transitionend", function clearDelay() {
+              element.style.transitionDelay = "";
+              element.removeEventListener("transitionend", clearDelay);
+            });
+          }
+
+          element.classList.add("is-visible");
+          observer.unobserve(element);
         });
       },
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
 
-    $$(".reveal").forEach(function (element) {
+    $$(".reveal, .work").forEach(function (element) {
       observer.observe(element);
     });
   } else {
-    $$(".reveal").forEach(function (element) {
+    $$(".reveal, .work").forEach(function (element) {
       element.classList.add("is-visible");
     });
   }

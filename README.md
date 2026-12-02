@@ -1,13 +1,13 @@
-# Archivo personal · Portafolio académico
+# Portafolio digital integrador
 
 Portafolio digital de **Juan Esteban Ruiz González**, estudiante de
 **Archivística y Gestión de la Información Digital** de la **Universidad
 Distrital Francisco José de Caldas**, para la asignatura **Introducción a la
 Archivística**.
 
-Es un sitio estático y minimalista: una lista editorial con los seis trabajos
-del semestre y sus documentos. No tiene dependencias ni necesita instalarse: se
-abre con doble clic en `index.html`.
+Es un sitio estático y minimalista: una cuadrícula de tarjetas con los seis
+trabajos del semestre y sus documentos. No tiene dependencias ni necesita
+instalarse: se abre con doble clic en `index.html`.
 
 **Sitio publicado:** <https://boladenieevee.github.io/portafolio/>
 
@@ -16,7 +16,7 @@ abre con doble clic en `index.html`.
 ## 1. Estado actual
 
 - **Inicio** y **Sobre mí**: nombre, universidad, asignatura, perfil y retrato.
-- **Trabajos**: seis trabajos en una lista. **Cinco tienen PDF** con **Ver PDF**
+- **Trabajos**: seis tarjetas en cuadrícula. **Cinco tienen PDF** con **Ver PDF**
   (abre en pestaña nueva) y **Descargar**; el Taller 2 aparece con la nota
   «No disponible · trabajo en grupo».
 - Los talleres 3, 5 y 6 incluyen además **«Abrir recurso»**, que lleva al Drive,
@@ -32,7 +32,8 @@ portafolio/
 ├── js/data.js          Los seis trabajos (único archivo para cambiarlos)
 ├── js/main.js          Lista, contadores, menú y animaciones
 ├── assets/
-│   └── retrato.jpg     Foto de la sección «Sobre mí»
+│   ├── retrato.jpg           Foto de «Sobre mí»
+│   └── retrato-cuadrado.jpg  Miniatura para vistas previas del enlace
 ├── docs/               Los PDF de los trabajos
 │   └── README.md       Instrucciones de la carpeta
 └── README.md           Esta guía
@@ -93,8 +94,13 @@ Los textos están directamente en `index.html`. El nombre, el correo
 configurados.
 
 La foto de **Sobre mí** está en `assets/retrato.jpg`. Para reemplazarla, guarda
-otra imagen con el mismo nombre y recarga la página. Si usas otro nombre,
-actualiza la ruta en el `<img>` de la sección `#sobre-mi`.
+otra imagen con el mismo nombre y recarga la página. La versión
+`assets/retrato-cuadrado.jpg` se usa como miniatura cuando se comparte el enlace
+(WhatsApp, redes, etc.); si cambias la foto, actualiza también esa versión
+cuadrada.
+
+Si usas otro nombre, actualiza la ruta en el `<img>` de la sección `#sobre-mi` y
+en las etiquetas `og:image` / `twitter:image` del `<head>`.
 
 ---
 
